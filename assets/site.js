@@ -341,3 +341,19 @@
     update();
   }
 })();
+
+/* Results count up once when they come into view. The real figure is in the
+   HTML, so it shows without JavaScript and with reduced motion. */
+(function(){
+  var els=document.querySelectorAll('[data-count]');
+  if(!els.length||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(list){list.forEach(function(e){
+    if(!e.isIntersecting)return; io.unobserve(e.target);
+    var el=e.target,end=+el.dataset.count,dec=(el.dataset.count.split('.')[1]||'').length,
+        pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null;
+    requestAnimationFrame(function step(t){t0=t0||t;var k=Math.min((t-t0)/1100,1);
+      el.textContent=pre+(end*(1-Math.pow(1-k,3))).toFixed(dec)+suf;
+      if(k<1)requestAnimationFrame(step);});
+  });},{threshold:.6});
+  els.forEach(function(el){io.observe(el);});
+})();

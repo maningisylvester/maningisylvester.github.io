@@ -369,3 +369,66 @@ section{padding-block:clamp(2.5rem,6vw,4.5rem);}
   .hero-pic img{margin-left:auto;}
 }
 .more{list-style:none;}.more a{display:inline-flex;align-items:center;min-height:52px;font-size:1.5rem;font-weight:700;text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:6px;}
+
+/* ═══ green layer: deep green, lime, white ═══ */
+@font-face{font-family:'Bricolage';font-weight:500;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Bricolage';font-weight:700 800;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Instrument Sans';font-weight:600 700;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-600-normal.woff2) format('woff2');}
+:root{--ink:#0E3B36;--ink-2:#24504A;--clay:#4F6B66;--ember:#C8F169;--ember-hi:#D8F98C;--burnt:#0E3B36;--marker:#0E3B36;
+  --line:rgba(14,59,54,.18);--line-2:rgba(14,59,54,.34);--sand:#E6EFEC;--on-ink:#fff;
+  --body:'Instrument Sans',system-ui,sans-serif;--head:'Bricolage',var(--body);--measure:1200px;}
+h1,h2,h3,.h2,.hero h1,.spread h3,.result-band,.headline,.brand-name{font-family:var(--head);}
+h1,h2,.h2,.hero h1{font-weight:800;}
+.btn{border-radius:40px;}
+.btn-ghost:hover{background:var(--ember);}
+.brand svg{display:none;}
+.brand-name{font-size:1.15rem;font-weight:800;}
+.site-head,.nav-panel{background:var(--ink);color:#fff;}
+.site-head .brand-name,.site-head .nav-list a,.nav-toggle{color:#fff;}
+.site-head .nav-list a:hover{color:var(--ember);}
+.nav-toggle{border-color:rgba(255,255,255,.35);}
+.site-head :focus-visible,.hero :focus-visible,.site-foot :focus-visible,.contact :focus-visible{outline-color:var(--ember);}
+.textlink:hover{text-decoration-color:var(--ink);}
+
+/* home hero */
+.hero{background:var(--ink);color:#fff;padding-bottom:0;}
+.hero-grid{align-items:end;}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:1.12;max-width:12ch;letter-spacing:-.025em;}
+.hero h1 em{font-style:normal;color:var(--ink);padding:0 .12em;border-radius:.1em;
+  background:linear-gradient(var(--ember),var(--ember)) left/100% 100% no-repeat;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;animation:sweep .9s .25s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes sweep{from{background-size:0 100%;color:#fff;}40%{color:#fff;}to{background-size:100% 100%;color:var(--ink);}}
+.hero-sub{color:#CFE3DE;}
+.hero .textlink{color:#fff;}
+.hero-copy{padding-bottom:clamp(1.5rem,5vw,4rem);}
+.hero-pic img{max-width:436px;border-radius:24px 24px 0 0;object-position:top;margin-inline:auto;}
+
+/* results band */
+.stats{background:var(--ember);padding-block:2.25rem;border:0;}
+.stats ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;}
+.stats b{display:block;font:800 clamp(2.1rem,5vw,2.9rem)/1.1 var(--head);font-variant-numeric:tabular-nums;}
+.stats span{font-size:.95rem;}
+
+/* service rows: each one opens WhatsApp about that service */
+.do{list-style:none;margin-top:1.5rem;}
+.do li{border-top:1px solid var(--line);}
+.do a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem .6rem;margin-inline:-.6rem;text-decoration:none;border-radius:8px;transition:background .15s,padding .2s;}
+.do b{font:500 clamp(1.5rem,3.4vw,2rem)/1.2 var(--head);}
+.do span{text-align:right;}
+.do a:hover,.do a:focus-visible,.do a:active{background:var(--ember);padding-inline:1.2rem;}
+.do-note{color:var(--clay);font-size:.95rem;margin-top:.8rem;}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem;}
+
+/* contact and footer */
+.contact,.site-foot{background:var(--ink);color:#fff;border:0;}
+.contact .chan svg,.contact .chan-k,.contact .desk-num{color:#CFE3DE;}
+.contact a.chan:hover .chan-v,.site-foot a:hover{color:var(--ember);}
+.site-foot{border-top:1px solid rgba(255,255,255,.18);}
+.foot-btm{color:#CFE3DE;}
+.sticky{background:var(--ink);border-top:0;}
+h1.h2{font-size:clamp(2.6rem,6vw,4rem);}
+.spread h3{font-weight:800;font-size:1.8rem;}
+.result-line{display:inline-block;background:var(--ember);padding:.3rem .7rem;border-radius:6px;}
+#about{background:var(--sand);}
+.site-foot .brand-name{color:#fff;}
