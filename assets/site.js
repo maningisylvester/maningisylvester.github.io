@@ -361,7 +361,7 @@
 /* Google Analytics 4. Nothing loads until GA_ID holds a real Measurement ID.
    Only the live domain is counted, so previews do not add visits. */
 (function(){
-  var GA_ID='';
+  var GA_ID='G-M06HX6D1C0';
   if(!/^G-[A-Z0-9]+$/.test(GA_ID)||!/(^|\.)maningisylvester\.com$/.test(location.hostname))return;
   var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
   window.dataLayer=window.dataLayer||[];
