@@ -357,3 +357,23 @@
   });},{threshold:.6});
   els.forEach(function(el){io.observe(el);});
 })();
+
+/* Google Analytics 4. Nothing loads until GA_ID holds a real Measurement ID.
+   Only the live domain is counted, so previews do not add visits. */
+(function(){
+  var GA_ID='';
+  if(!/^G-[A-Z0-9]+$/.test(GA_ID)||!/(^|\.)maningisylvester\.com$/.test(location.hostname))return;
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());gtag('config',GA_ID);
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('a,button'); if(!t)return;
+    if(t.id==='checkStart')gtag('event','check_start');
+    var h=t.getAttribute('href')||'';
+    if(h.indexOf('wa.me/')>-1){
+      gtag('event',t.id==='calcWa'?'calculator_enquiry':t.id==='resultWa'?'check_result_sent':'whatsapp_click',
+        {link_text:(t.textContent||'').trim().slice(0,60),page_path:location.pathname});
+    }else if(h.indexOf('mailto:')===0)gtag('event','email_click');
+  },true);
+})();
