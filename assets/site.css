@@ -439,3 +439,4 @@ h1.h2{font-size:clamp(2.6rem,6vw,4rem);}
 .brands img{height:72px;width:auto;max-width:140px;object-fit:contain;border-radius:10px;}
 section.brands+section{border-top:0;}
 @media(min-width:700px){.brands ul{grid-template-columns:repeat(4,1fr);}}
+.stats b{white-space:nowrap;}
