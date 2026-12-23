@@ -1,0 +1,210 @@
+---
+# Jekyll front matter. GitHub Pages already builds this site with Jekyll; this
+# empty header lets that build check, at build time, whether the optional
+# photos and the Yeza logo exist, so nothing missing is ever requested.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<!--
+  JEKYLL DEPENDENCY. Read this before hosting the site anywhere other than GitHub Pages.
+
+  This page relies on the Jekyll build that GitHub Pages runs on every push. Two parts of
+  the file are Jekyll-only:
+    1. The five-line header that opens the file (a "---" line, three "#" comment lines, a
+       second "---" line). It must stay on line 1 or Jekyll ignores the whole file.
+    2. Three Liquid blocks (curly brace + percent sign tags) that check, at build time,
+       whether an optional file exists before writing its image tag. Search the file for:
+         "if heroPhoto"   hero photo, assets/photos/hero.jpg
+         "if yezaLogo"    Yeza logo, assets/logos/yeza.png
+         "if portrait"    About portrait, assets/photos/maningi-portrait.jpg
+                          (also toggles the "has-portrait" class on the About wrapper)
+
+  On a host that does not run Jekyll (Netlify or Cloudflare without a Jekyll build, plain
+  file hosting) these parts are NOT processed: the header and the tags print as visible text
+  and the image tags are always written, so missing files are requested.
+
+  To remove the dependency: delete the five header lines; delete each "assign" line; for each
+  "if" block keep the image tag on its own if that file exists, or delete the block if it does
+  not; in the About wrapper, keep or delete the " has-portrait" class to match.
+
+  While the dependency remains, never add a .nojekyll file or a _config.yml that turns
+  processing off: either one switches Jekyll off on GitHub Pages too.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!--
+  ═══ SETTINGS: read this before renaming or moving domains ═══════════════════
+
+  SITE_URL = https://maningisylvester.com/
+    The only absolute URL in this file. Link previews (WhatsApp, LinkedIn,
+    Facebook) and search engines read these tags without running JavaScript,
+    so the value is written out literally rather than injected. When the
+    custom domain is live, find-and-replace the string above in this file.
+    It appears in exactly these places, all inside <head>:
+      1. <link rel="canonical">       2. og:url
+      3. og:image                      4. twitter:image
+      5. JSON-LD "url"                 6. JSON-LD "image"
+    Everything else (assets, internal links, /marque/) is relative and will
+    work on any domain unchanged.
+
+  PUBLIC NAME = "Maningi Sylvester"  (short form "Maningi" in WhatsApp greetings)
+    No business name is used anywhere. To rename later, find-and-replace
+    "Maningi Sylvester" first, then review "Hi Maningi" greetings separately
+    (they are URL-encoded as "Hi%20Maningi"). The full name appears in:
+      <title>, og:site_name, og:title, og:image:alt, twitter:title,
+      JSON-LD "name", nav wordmark, portrait alt text, about heading,
+      footer wordmark, copyright line.  (11 places)
+    "Hi%20Maningi" appears in all 19 pre-filled WhatsApp links, plus the
+    Visibility Check message builder in the <script> at the bottom
+    (search for: GREETING).
+  OPTIONAL FILES (no build step of yours: GitHub Pages' own Jekyll build
+  checks for them, using the empty front matter at the top of this file).
+  Until a file exists nothing renders and nothing is requested:
+      assets/photos/hero.jpg               plain full-width hero photo
+      assets/photos/maningi-portrait.jpg   4:5 portrait beside About (optional .avif and .webp twins, 760x950)
+      assets/logos/yeza.png                Yeza logo in the client row
+
+  CLIENT LOGOS (moved here from the old assets/logos/README.md, which was
+  being published on the live site). Logos sit in the client row at 28x28px,
+  scaled to fit. Supply a square PNG (96x96 or 120x120), transparent
+  background, under about 10 KB. The existing three are written into the HTML
+  above (karen-plains-sm, laziz-suites-sm, smoove-sm, each as .png with a
+  .webp twin); a missing one would show as a broken image, so keep the files.
+  Only yeza.png (with an optional yeza.webp twin) is checked at build time.
+  ═══════════════════════════════════════════════════════════════════════════ -->
+<title>Services | Maningi Sylvester</title>
+<meta name="description" content="Hotel marketing services from Nairobi."/>
+<meta name="theme-color" content="#FBF6EE"/>
+<link rel="canonical" href="https://maningisylvester.com/services/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Maningi Sylvester"/>
+<meta property="og:title" content="Services | Maningi Sylvester"/>
+<meta property="og:description" content="I help hotels get more direct bookings. Take the 60-second visibility check, or message me on WhatsApp."/>
+<meta property="og:url" content="https://maningisylvester.com/services/"/>
+<meta property="og:image" content="https://maningisylvester.com/assets/og-card-3.jpg"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Maningi Sylvester, Helping hotels get more direct bookings, with his portrait"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Services | Maningi Sylvester"/>
+<meta name="twitter:description" content="I help hotels get more direct bookings. Take the 60-second visibility check."/>
+<meta name="twitter:image" content="https://maningisylvester.com/assets/og-card-3.jpg"/>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/hanken-grotesk-400-700.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-400.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-serif-400-italic.woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/site.css"/>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.464 3.488"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 30 20"><path d="M2 18a13 13 0 0 1 26 0Z" fill="#F07A2A"/><path d="M1 18.5h28" stroke="#2A1B12" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="site-head" id="head">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <svg aria-hidden="true"><use href="#i-sun"/></svg>
+      <span class="brand-name">Maningi Sylvester</span><span class="vh">, home</span>
+    </a>
+    <button class="nav-toggle" id="navBtn" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
+      <svg class="bars" aria-hidden="true"><use href="#i-menu"/></svg><svg class="x" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <nav class="nav-panel" id="navPanel" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="/tools/">Free check</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/services/">Services</a></li>
+        
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-ember" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20to%20book%20a%20free%20strategy%20call%20for%20my%20hotel." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp me
+      </a>
+    </nav>
+  </div>
+</header>
+<noscript><style>.nav-toggle{display:none}.nav-panel{display:flex!important;flex-wrap:wrap;gap:1rem;position:static;border:0;padding:0 0 1rem}.nav-list{display:flex;flex-wrap:wrap;gap:1rem}.nav-list a{border-bottom:0}</style></noscript>
+
+<main id="main">
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" aria-labelledby="services-t">
+  <span id="pricing" aria-hidden="true"></span>
+  <div class="wrap">
+        <h1 class="h2" id="services-t">What I do</h1>
+    
+    <ul class="svc-list">
+      <li class="svc" data-package="Starter"><p class="svc-line"><strong>Starter:</strong> one ad channel.</p>
+        <a class="btn btn-ghost svc-cta quote" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20a%20quote%20for%20the%20Starter%20package.%0AProperty%3A%0ARooms%3A%0AWhat%20I%20want%20to%20improve%3A" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask for a quote</a></li>
+      <li class="svc rec" data-package="Growth"><p class="svc-line"><strong>Growth:</strong> ads, social, email, WhatsApp and website.</p>
+        <a class="btn btn-ember svc-cta quote" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20a%20quote%20for%20the%20Growth%20package.%0AProperty%3A%0ARooms%3A%0AWhat%20I%20want%20to%20improve%3A" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask for a quote</a></li>
+      <li class="svc" data-package="Scale"><p class="svc-line"><strong>Scale:</strong> Growth plus video, SEO and influencers.</p>
+        <a class="btn btn-ghost svc-cta quote" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20a%20quote%20for%20the%20Scale%20package.%0AProperty%3A%0ARooms%3A%0AWhat%20I%20want%20to%20improve%3A" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask for a quote</a></li>
+      <li class="svc" data-package="Design"><p class="svc-line"><strong>Design:</strong> social posts, menus, promos.</p>
+        <a class="btn btn-ghost svc-cta quote" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20a%20quote%20for%20design%20work.%0AProperty%3A%0AWhat%20I%20need%3A" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask for a quote</a></li>
+      <li class="svc" id="audit" data-package="Audit"><p class="svc-line"><strong>Audit:</strong> a full review and action plan in 5 business days.</p>
+        <a class="btn btn-ghost svc-cta quote" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20to%20ask%20about%20an%20audit%20for%20my%20hotel.%0AProperty%3A%0ARooms%3A%0AWhat%20I%20want%20to%20improve%3A" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask about an audit</a></li>
+    </ul>
+    <p class="svc-small">30 days notice to cancel. Ad spend is paid separately.</p>
+    
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" aria-labelledby="about-t">
+  <div class="wrap">
+    <div>
+      <h2 id="about-t">About me</h2>
+      <div class="prose"><p>Digital marketer in Nairobi. Paid ads, SEO, analytics, social, email and websites. Certified by Google, Reuters and atingi.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <div>
+      <a href="/" class="brand"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="brand-name">Maningi Sylvester</span><span class="vh">, home</span></a>
+      
+    </div>
+    <div>
+      <p class="foot-t">Work</p>
+      <ul class="foot-l">
+        <li><a href="/tools/">Free check</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/marque/">Marque tools</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-t">Connect</p>
+      <ul class="foot-l">
+        <li><a href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%20have%20a%20question%20about%20hotel%20marketing." target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:maningisylvester@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/maningisylvesterdigitalmarketer" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-btm">© 2026 Maningi Sylvester. All rights reserved. Nairobi, Kenya.</p>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn btn-ember btn-full" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20to%20book%20a%20free%20strategy%20call%20for%20my%20hotel." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book a free strategy call</a>
+</div>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>
