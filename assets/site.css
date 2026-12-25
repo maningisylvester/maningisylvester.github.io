@@ -484,3 +484,5 @@ section.brands+section{border-top:0;}
 @media(min-width:800px){.band .wrap{grid-template-columns:5fr 7fr;gap:3.5rem;}.row .wrap{grid-template-columns:2fr 3fr;gap:4rem;}.nums .wrap{grid-template-columns:repeat(4,1fr);}}
 @media(max-width:640px){.proof-row.wide .zoom{overflow-x:auto;}.proof-row.wide .zoom img{width:680px;max-width:none;}}
 .nav-inner{max-width:none;padding-inline:max(var(--pad),calc((100% - var(--measure))/2));}
+.l .stack{padding-bottom:0;}.l .stack img{width:100%;}
+.s .stack img:first-child{width:58%;}.s .stack img+img{width:44%;}
