@@ -2,6 +2,9 @@
 layout: post
 title: How to read a Meta Ads report
 description: You only need a few columns to know if your Facebook and Instagram ads are working.
+topic: Meta Ads
+kind: guide
+step: 3
 ---
 Ads Manager shows you dozens of numbers. For most small businesses, six are enough.
 
@@ -14,7 +17,7 @@ Ads Manager shows you dozens of numbers. For most small businesses, six are enou
 - **Results.** What you asked Meta for. It changes with each campaign, so read the small text under the number.
 - **Cost per result.** Amount spent divided by results.
 
-<figure><img src="/assets/work/yeza-meta-ads.webp" alt="Meta Ads report showing 446 messaging conversations" loading="lazy"/><figcaption>A Yeza Garden Hotel campaign. The result here is messaging conversations started. I left out the cost columns because that is the client's information.</figcaption></figure>
+<figure><table><thead><tr><th>Campaign</th><th>Spent</th><th>Reach</th><th>Frequency</th><th>Results</th><th>Cost per result</th></tr></thead><tbody><tr><td>Messages</td><td>KES 6,000</td><td>14,000</td><td>1.8</td><td>40 chats</td><td>KES 150</td></tr><tr><td>Awareness</td><td>KES 6,000</td><td>90,000</td><td>1.3</td><td>90,000 people</td><td>KES 0.07</td></tr></tbody></table><figcaption>Made-up numbers, to show how to read it. Same money, two very different jobs.</figcaption></figure>
 
 ## Compare the same kind of campaign
 

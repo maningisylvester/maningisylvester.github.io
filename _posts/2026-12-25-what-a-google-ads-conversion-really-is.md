@@ -2,6 +2,9 @@
 layout: post
 title: What a Google Ads conversion really is
 description: The conversions number is often not your sales. Here is how to check what yours is counting.
+topic: Google Ads
+kind: guide
+step: 2
 ---
 A conversion in Google Ads is any action you told Google to count. It could be a purchase. It could also be a tap on your phone number, a click on Book Now, or someone opening your contact page.
 

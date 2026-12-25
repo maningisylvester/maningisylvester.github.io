@@ -2,6 +2,9 @@
 layout: post
 title: Check this before you pay for ads
 description: Ads send people to your business. These five checks make sure something good happens when they arrive.
+topic: Google Ads
+kind: guide
+step: 1
 ---
 You pay for the click whether or not the person buys. Go through this on your own phone first. Use mobile data, because that is how many of your customers will open it.
 

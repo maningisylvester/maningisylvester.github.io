@@ -2,7 +2,8 @@
 layout: site
 ---
 <article class="post">
-<header class="post-top"><div class="wrap">
+<header class="post-top {{ page.kind }}"><div class="wrap">
+<p class="crumb"><a href="/blog/">Knowledge hub</a><span>{{ page.topic }}</span></p>
 <h1>{{ page.title }}</h1>
 <p>{{ page.description }}</p>
 <p class="post-date"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
@@ -11,5 +12,8 @@ layout: site
 {{ content }}
 </div>
 </article>
-<section class="next"><div class="wrap"><a class="btn btn-ember" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%20read%20your%20blog%20and%20have%20a%20question." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask me a question</a><a class="see" href="/blog/">More from the blog</a></div></section>
+<section class="post-more"><div class="wrap"><h2>Keep reading</h2><ul>
+{% assign n = 0 %}{% for p in site.posts %}{% if p.url != page.url and p.kind != page.kind and n < 3 %}{% assign n = n | plus: 1 %}<li><a href="{{ p.url }}"><span class="topic">{{ p.topic }}</span><h3>{{ p.title }}</h3></a></li>
+{% endif %}{% endfor %}</ul></div></section>
+<section class="next"><div class="wrap"><a class="btn btn-ember" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%20read%20your%20blog%20and%20have%20a%20question." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask me a question</a><a class="see" href="/blog/">Back to the knowledge hub</a></div></section>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"{{ page.title | escape }}","description":"{{ page.description | escape }}","datePublished":"{{ page.date | date: "%Y-%m-%d" }}","mainEntityOfPage":"https://maningisylvester.com{{ page.url }}","author":{"@type":"Person","name":"Maningi Sylvester","url":"https://maningisylvester.com/"}}</script>
