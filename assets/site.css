@@ -491,3 +491,16 @@ section.brands+section{border-top:0;}
 .ig{width:1.5rem;height:1.5rem;flex:none;}
 .meta p{max-width:52ch;margin-top:.7rem;}
 .meta .wrap .zoom{max-width:760px;margin-top:1.4rem;border:1px solid var(--line);}
+.strip-nav{display:flex;align-items:center;gap:1rem;margin-top:.6rem;padding-inline:max(var(--pad),calc((100% - var(--measure))/2));font-weight:600;}
+.strip-nav[hidden]{display:none;}
+.strip-nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ember);color:var(--ink);display:grid;place-items:center;cursor:pointer;}
+.strip-nav button:hover{background:var(--ember-hi);}
+.strip-nav button:disabled{background:var(--sand);opacity:.6;cursor:default;}
+.strip-nav svg{width:22px;height:22px;}
+.strip-nav span{min-width:4.2em;text-align:center;}
+@media(max-width:640px){
+  .strip{align-items:center;}
+  .strip img{height:auto;width:auto;max-width:78vw;max-height:340px;}
+  .strip-nav{justify-content:center;}
+  .proof-row.wide .wrap::after{content:"Swipe the chart to see the rest";display:block;margin-top:.6rem;font-size:.95rem;color:var(--clay);}
+}
