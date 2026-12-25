@@ -499,8 +499,8 @@ section.brands+section{border-top:0;}
 .strip-nav svg{width:22px;height:22px;}
 .strip-nav span{min-width:4.2em;text-align:center;}
 @media(max-width:640px){
-  .strip{align-items:center;}
-  .strip img{height:auto;width:auto;max-width:78vw;max-height:340px;}
+  .strip{align-items:flex-start;}
+  .strip img{height:auto;width:auto;max-width:78vw;max-height:300px;}
   .strip-nav{justify-content:center;}
   .proof-row.wide .wrap::after{content:"Swipe the chart to see the rest";display:block;margin-top:.6rem;font-size:.95rem;color:var(--clay);}
 }
