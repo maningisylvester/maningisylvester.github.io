@@ -377,3 +377,29 @@
     }else if(h.indexOf('mailto:')===0)gtag('event','email_click');
   },true);
 })();
+
+/* Design rows: arrows and a counter, shown only when a row has more to scroll to. */
+(function(){
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.strip').forEach(function(strip){
+    var items=[].slice.call(strip.children); if(items.length<2)return;
+    var bar=document.createElement('div'); bar.className='strip-nav';
+    function btn(label,d){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';return b;}
+    var prev=btn('Previous design','M15 5l-7 7 7 7'),next=btn('Next design','M9 5l7 7-7 7'),n=document.createElement('span');
+    n.setAttribute('aria-live','polite'); bar.append(prev,n,next); strip.after(bar);
+    function pos(i){return items[i].offsetLeft-items[0].offsetLeft;}
+    function max(){return strip.scrollWidth-strip.clientWidth;}
+    function cur(){var x=strip.scrollLeft,b=0;if(x>=max()-4)return items.length-1;
+      items.forEach(function(_,i){if(Math.abs(pos(i)-x)<Math.abs(pos(b)-x))b=i;});return b;}
+    function draw(){bar.hidden=max()<8;var i=cur(),t=(i+1)+' of '+items.length;if(n.textContent!==t)n.textContent=t;
+      prev.disabled=strip.scrollLeft<4;next.disabled=strip.scrollLeft>=max()-4;}
+    function go(step){var x=strip.scrollLeft,t=null;
+      if(step>0){for(var i=0;i<items.length;i++)if(pos(i)>x+4){t=pos(i);break;}}
+      else{for(var j=items.length-1;j>=0;j--)if(pos(j)<x-4){t=pos(j);break;}}
+      if(t!==null)strip.scrollTo({left:t,behavior:calm?'auto':'smooth'});}
+    prev.onclick=function(){go(-1);}; next.onclick=function(){go(1);};
+    var q; strip.addEventListener('scroll',function(){cancelAnimationFrame(q);q=requestAnimationFrame(draw);},{passive:true});
+    addEventListener('resize',draw); items.forEach(function(a){var m=a.querySelector('img');if(m&&!m.complete)m.addEventListener('load',draw);}); draw();
+  });
+})();
