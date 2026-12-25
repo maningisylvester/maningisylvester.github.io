@@ -1,17 +1,17 @@
 # Writing for the knowledge hub
 
-Readers: business owners and beginners, mostly in Kenya. Write like a senior marketer explaining to a friend.
+Readers: business owners and beginners anywhere in the world. Write like a senior marketer explaining to a friend.
 
 Voice
 - Plain, short sentences. Say the useful thing in the first line. No em dashes, no emojis, no slogans, no "Here's the thing".
 - No invented numbers, stories or client results. Made-up examples must be labelled.
 - Never publish client spend, revenue or guest counts.
-- Use Kenyan examples (hotels, shops, schools, KES) where they fit.
+- Use examples from different countries. Prices in US dollars. Kenya can appear as one example among others.
 - Deep hotel SEO goes in the Found newsletter. Keep it out of here.
 
 Facts
 - Check every fact on the company's own page (Google, Meta, OpenAI and so on) and link to it.
-- Say who has the feature. If it is a test, or not confirmed for Kenya, say so.
+- Say who has the feature. If it is a test, or only in some countries, say which.
 
 Each article
 - File: `_posts/YYYY-MM-DD-short-name.md`, dated the day it goes live. 300 to 500 words.

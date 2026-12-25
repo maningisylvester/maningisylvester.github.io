@@ -51,7 +51,7 @@ def uri(p):
 css=open(O+'/assets/site.css').read()
 css=re.sub(r"@font-face\{[^}]*(Instrument Serif|IBM Plex Mono|Hanken Grotesk')[^}]*\}",'',css)
 css=re.sub(r"url\(['\"]?(/assets/[^)'\"]+)['\"]?\)",lambda m:f'url({uri(m[1])})',css)
-pages=['/blog/']+[p[len(O):-10] for p in sorted(glob.glob(O+'/blog/*/index.html'))]
+pages=['/blog/']+[p[len(O):-10] for p in sorted(glob.glob(O+'/blog/*/index.html')) if '<main' in open(p).read()]
 H=[open(O+p+'index.html').read() for p in pages]; b=H[0]
 mains=''.join(f'<main class="pv" data-p="{p}"{"" if i==0 else " hidden"}>'+re.search(r'<main[^>]*>(.*?)</main>',h,re.S)[1]+'</main>' for i,(p,h) in enumerate(zip(pages,H)))
 mains=re.sub(r'<script type="application/ld.*?</script>','',mains,flags=re.S)

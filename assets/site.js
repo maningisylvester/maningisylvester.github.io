@@ -191,7 +191,7 @@
 
   var calcForm = $('calcForm');
   if (calcForm){
-    var CUR = 'KES', EXAMPLE_RATE = {KES:8000, USD:80}, rateTouched = false, edited = false, liveTimer = null;
+    var CUR = 'USD', EXAMPLE_RATE = {KES:8000, USD:80}, rateTouched = false, edited = false, liveTimer = null;
     /* Until the visitor changes a figure, the numbers are ours, not theirs, so
        the result is worded as an example and the WhatsApp message carries no
        figures. Any edit flips this for good, even if the value is set back to

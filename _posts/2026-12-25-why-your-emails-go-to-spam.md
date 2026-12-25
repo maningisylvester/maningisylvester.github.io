@@ -6,7 +6,7 @@ topic: Email
 kind: guide
 step: 4
 ---
-If you send emails from your own domain, like info@yourbusiness.co.ke, Gmail wants proof that they really come from you. Without it, they can go to spam or be refused.
+If you send emails from your own domain, like info@yourbusiness.com, Gmail wants proof that they really come from you. Without it, they can go to spam or be refused.
 
 <figure><img src="/assets/blog/gmail-rules.webp" width="735" height="255" alt="Gmail's email authentication requirements" loading="lazy"/><figcaption>From <a href="https://support.google.com/mail/answer/81126">Gmail's rules for senders</a>.</figcaption></figure>
 

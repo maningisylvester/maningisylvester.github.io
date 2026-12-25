@@ -32,7 +32,7 @@ Search your business name. Check that the phone number, opening hours, location 
 
 ## 5. Make sure you can count what happens
 
-Before the first shilling goes out, you should be able to answer: how many people came, and how many got in touch?
+Before you spend anything, you should be able to answer: how many people came, and how many got in touch?
 
 At the least, set up Google Analytics on your website and a way to count calls, forms and WhatsApp taps. If you will advertise on Facebook and Instagram, add the Meta Pixel too.
 

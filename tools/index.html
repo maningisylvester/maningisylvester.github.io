@@ -217,15 +217,15 @@ kept if moved  = OTA revenue × shift % × commission %</p>
           <p class="example" id="calcExample">Example figures. Replace them with yours.</p>
           <fieldset class="calc-cur">
             <legend class="vh">Currency for the nightly rate</legend>
-            <label><input type="radio" name="cCur" value="KES" checked/><span>KES</span></label>
-            <label><input type="radio" name="cCur" value="USD"/><span>USD</span></label>
+            <label><input type="radio" name="cCur" value="USD" checked/><span>USD</span></label>
+            <label><input type="radio" name="cCur" value="KES"/><span>KES</span></label>
           </fieldset>
         </div>
         <div class="sentence">
           <p>My hotel has
             <span class="cfield"><label class="vh" for="cRooms">Rooms</label><input id="cRooms" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="20" size="3" data-min="1" data-max="1000" data-name="Rooms" aria-describedby="cRoomsHint"/></span>
-            rooms at <span class="u" data-calc-cur>KES</span>
-            <span class="cfield"><label class="vh" for="cRate">Average nightly rate</label><input id="cRate" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="8,000" size="6" data-min="1" data-max="9999999" data-name="Rate" aria-describedby="cRateHint"/></span>
+            rooms at <span class="u" data-calc-cur>USD</span>
+            <span class="cfield"><label class="vh" for="cRate">Average nightly rate</label><input id="cRate" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="80" size="6" data-min="1" data-max="9999999" data-name="Rate" aria-describedby="cRateHint"/></span>
             a night,
             <span class="cfield"><label class="vh" for="cOcc">Average occupancy, percent</label><input id="cOcc" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="60" size="3" data-min="1" data-max="100" data-name="Occupancy" aria-describedby="cOccHint"/></span>% full,
             <span class="cfield"><label class="vh" for="cShare">Booked through agents, percent</label><input id="cShare" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="40" size="3" data-min="0" data-max="100" data-name="OTA share" aria-describedby="cShareHint"/></span>% booked through agents.</p>
@@ -245,7 +245,7 @@ kept if moved  = OTA revenue × shift % × commission %</p>
         </fieldset>
 
         <div class="calc-out" id="calcOut">
-          <p class="headline" id="cHead">With these example figures, about <span class="m">KES 2,523,000</span> a year would go to OTA commission.</p>
+          <p class="headline" id="cHead">With these example figures, about <span class="m">$25,000</span> a year would go to OTA commission.</p>
           <div class="split">
             <svg class="ring" viewBox="0 0 200 118" aria-hidden="true">
               <path class="base" id="ringBase" d="M20 104 A80 80 0 0 1 180 104"/>
@@ -254,7 +254,7 @@ kept if moved  = OTA revenue × shift % × commission %</p>
               <text class="ring-of" x="100" y="112" text-anchor="middle">WHAT-IF</text>
             </svg>
             <div>
-              <p class="second" id="cSecond">What-if: moving 20% of those bookings direct would keep about <span class="m">KES 505,000</span> a year.</p>
+              <p class="second" id="cSecond">What-if: moving 20% of those bookings direct would keep about <span class="m">$5,000</span> a year.</p>
             </div>
           </div>
           <p class="legend"><span><i style="background:var(--ember)"></i>Paid to OTAs</span><span><i style="background:var(--ink)"></i>Kept in the what-if</span></p>
@@ -315,6 +315,6 @@ kept if moved  = OTA revenue × shift % × commission %</p>
   <a class="btn btn-ember btn-full" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20to%20book%20a%20free%20strategy%20call%20for%20my%20hotel." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book a free strategy call</a>
 </div>
 
-<script src="/assets/site.js?v=10"></script>
+<script src="/assets/site.js?v=11"></script>
 </body>
 </html>
