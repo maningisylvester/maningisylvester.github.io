@@ -10,7 +10,7 @@ description: A free knowledge hub on Google Ads, Meta Ads, SEO, social media, em
 <div class="hub-find"><label class="vh" for="hubQ">Search the hub</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hubQ" type="search" placeholder="What do you want to learn?" autocomplete="off"/></div>
 <div class="hub-topics" role="group" aria-label="Topics"><button type="button" aria-pressed="true" data-t="">Everything</button>{% for t in site.data.topics %}<button type="button" aria-pressed="false" data-t="{{ t }}">{{ t }}</button>{% endfor %}</div>
 </div></section>
-<p class="hub-none wrap" id="hubNone" role="status" hidden>Nothing on that yet. <a href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20please%20write%20about%20" target="_blank" rel="noopener">Ask me to write about it</a>.</p>
+<p class="hub-none wrap" id="hubNone" role="status" hidden>Nothing on that yet. <a href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20please%20write%20about%20" target="_blank" rel="noopener">Ask us to write about it</a>.</p>
 
 <section class="hub-news" data-hub><div class="wrap"><h2>What's new</h2><ul>
 {% for p in news %}<li data-topic="{{ p.topic }}{% if p.also %},{{ p.also }}{% endif %}"><a href="{{ p.url }}"><img src="/assets/blog/{{ p.image }}-t.webp" width="960" height="600" alt="{{ p.alt }}"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"/><div><span class="topic">{{ p.topic }}</span><h3>{{ p.title }}</h3><p>{{ p.description }}</p></div></a></li>
@@ -24,4 +24,4 @@ description: A free knowledge hub on Google Ads, Meta Ads, SEO, social media, em
 {% for w in site.data.words %}<details><summary>{{ w.word }}</summary><p>{{ w.means }}</p></details>
 {% endfor %}</div></div></section>
 
-<section class="hub-found"><div class="wrap"><p><b>Found</b> is my newsletter on how hotels show up on Google and AI search.</p><a class="see" href="/found/" target="_blank" rel="noopener">Read Found</a></div></section>
+<section class="hub-found"><div class="wrap"><p><b>Found</b> is our newsletter on how hotels show up on Google and AI search.</p><a class="see" href="/found/" target="_blank" rel="noopener">Read Found</a></div></section>

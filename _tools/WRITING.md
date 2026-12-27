@@ -3,6 +3,7 @@
 Readers: business owners and beginners anywhere in the world. Write like a senior marketer explaining to a friend.
 
 Voice
+- Say "we", "us" and "our", not "I", "me" and "my".
 - Plain, short sentences. Say the useful thing in the first line. No em dashes, no emojis, no slogans, no "Here's the thing".
 - No invented numbers, stories or client results. Made-up examples must be labelled.
 - Never publish client spend, revenue or guest counts.

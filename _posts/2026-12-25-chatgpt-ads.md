@@ -11,7 +11,7 @@ alt: A ChatGPT answer with a small ad under it
 ---
 Any business in a country on OpenAI's list can open its own ads account. There are nearly 90 on it, including the United States, Canada, Australia, India, Germany and Kenya. You don't need an agency to start.
 
-<figure><img src="/assets/blog/chatgpt-kenya.webp" width="769" height="256" alt="OpenAI country list showing Kenya as available" loading="lazy"/><figcaption>From OpenAI's <a href="https://help.openai.com/en/articles/20001245-ads-manager-availability-by-country">country list</a>, checked on 25 December 2026. I highlighted Kenya, where I am. Look for yours.</figcaption></figure>
+<figure><img src="/assets/blog/chatgpt-kenya-2.webp" width="769" height="256" alt="OpenAI country list showing Kenya as available" loading="lazy"/><figcaption>From OpenAI's <a href="https://help.openai.com/en/articles/20001245-ads-manager-availability-by-country">country list</a>, checked on 25 December 2026. We highlighted Kenya, where we are based. Look for yours.</figcaption></figure>
 
 ## What the ads look like
 
