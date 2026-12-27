@@ -333,7 +333,7 @@
     }, {rootMargin:'-56px 0px 0px 0px'});
     /* The check's own CTAs live inside it; observe them too so the bar
        never doubles a visible check button. */
-    [].slice.call(document.querySelectorAll('a[href*="wa.me"], #checkStart'))
+    [].slice.call(document.querySelectorAll('a[href*="wa.me"], a[href*="zohobookings"], #checkStart'))
       .filter(function(a){ return !sticky.contains(a); })
       .forEach(function(a){ ctaIO.observe(a); });
     addEventListener('scroll', schedule, {passive:true});
@@ -374,6 +374,8 @@
     if(h.indexOf('wa.me/')>-1){
       gtag('event',t.id==='calcWa'?'calculator_enquiry':t.id==='resultWa'?'check_result_sent':'whatsapp_click',
         {link_text:(t.textContent||'').trim().slice(0,60),page_path:location.pathname});
+    }else if(h.indexOf('zohobookings.com')>-1){
+      gtag('event','booking_click',{link_text:(t.textContent||'').trim().slice(0,60),page_path:location.pathname});
     }else if(h.indexOf('mailto:')===0)gtag('event','email_click');
   },true);
 })();
