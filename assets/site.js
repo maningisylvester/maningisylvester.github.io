@@ -439,7 +439,7 @@
     b.disabled=true; b.textContent='Sending';
     fetch('https://docs.google.com/forms/d/e/'+f.getAttribute('data-form')+'/formResponse',{method:'POST',mode:'no-cors',body:d}).then(function(){
       if(typeof gtag==='function') gtag('event','waiting_list_signup',{course:sel.value});
-      f.innerHTML='<p class="ac-done" role="status" tabindex="-1">You\u2019re on the list. We\u2019ll email you the dates.</p>'; f.firstChild.focus();
+      f.innerHTML='<p class="ac-done" role="status" tabindex="-1">You\u2019re on the list. We\u2019ll email you the dates.</p>'; f.firstChild.focus({preventScroll:true}); document.getElementById('join').scrollIntoView();
     }).catch(function(){
       b.disabled=false; b.textContent='Join the waiting list';
       m.textContent='That didn\u2019t send. Check your internet and try again, or message us on WhatsApp.';
