@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="12" fill="#0a1628"/>
-  <text y="72" x="50" text-anchor="middle" font-family="Georgia,serif" font-size="52" font-weight="700" fill="#c8d9ee">MS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#F07A2A"/><path d="M20 74.3V25.7H37.7L50.4 60.7H50.7L63.1 25.7H80V74.3H68.8L69.5 37.8H68.7L54.6 74.3H44.9L31.2 37.8H30.4L31 74.3Z" fill="#2A1B12"/></svg>

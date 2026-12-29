@@ -601,7 +601,7 @@ section.brands+section{border-top:0;}
 @media(max-width:374px){.sticky .btn{padding-inline:.8rem;font-size:.92rem;}.sticky svg{display:none;}}
 
 /* Academy */
-.ac-top{padding-block:clamp(2.5rem,6vw,5rem) 0;border:0 !important;}
+.ac-top{padding-block:clamp(2rem,3.5vw,3rem) 0;border:0 !important;}
 .ac-top .wrap{display:grid;gap:2.5rem;align-items:end;}
 .ac-top img{width:100%;max-width:400px;height:auto;margin-inline:auto;border-radius:24px 24px 0 0;display:block;}
 .ac-top h1{font:800 clamp(2.7rem,6.6vw,5rem)/1.02 var(--head);letter-spacing:-.035em;max-width:11ch;}
@@ -631,7 +631,7 @@ section.brands+section{border-top:0;}
 .ac-join input:focus,.ac-join select:focus{outline:3px solid var(--ember);outline-offset:1px;}
 .ac-join .btn{justify-self:start;}.ac-join .ac-small{margin:0;}
 @media(min-width:800px){
-.ac-top .wrap{grid-template-columns:1fr minmax(0,400px);}.ac-top .wrap>div{padding-bottom:clamp(3rem,6vw,5rem);}
+.ac-top .wrap{grid-template-columns:1fr minmax(0,330px);align-items:center;}.ac-top .wrap>div{padding-bottom:clamp(2rem,3.5vw,3rem);}
 .ac-price .wrap{grid-template-columns:auto auto 1fr;gap:3.5rem;}.ac-price p{grid-column:auto;justify-self:end;}
 .ac-courses .wrap{grid-template-columns:1fr 1fr;gap:5rem;}.ac-how ul{grid-template-columns:1fr 1fr;}
 .ac-time dl{grid-template-columns:repeat(6,1fr);}
