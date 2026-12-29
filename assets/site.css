@@ -612,7 +612,7 @@ section.brands+section{border-top:0;}
 .ac-price b{display:block;font:800 clamp(2.1rem,6vw,3.6rem)/1 var(--head);letter-spacing:-.03em;white-space:nowrap;}
 .ac-price p{grid-column:1/-1;max-width:34ch;}
 .ac-courses{border:0 !important;}.ac-courses .wrap{display:grid;gap:3.5rem;}
-.ac-c h2,.ac-how h2,.ac-time h2,.ac-me h2,.ac-join h2{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.02em;}
+.ac-c h2,.ac-how h2,.ac-time h2,.ac-join h2{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.02em;}
 .ac-fin{font-size:1.2rem;margin-top:.6rem;max-width:32ch;}
 .ac-c dl{margin:1.6rem 0 1.8rem;border-bottom:1px solid var(--line);}
 .ac-c dt{font-weight:700;border-top:1px solid var(--line);padding-top:1rem;}.ac-c dd{margin:.2rem 0 1rem;max-width:44ch;}
@@ -623,7 +623,6 @@ section.brands+section{border-top:0;}
 .ac-time dl{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1rem;margin-top:1.75rem;}
 .ac-time dt{color:var(--clay);font-weight:600;}.ac-time dd{margin:0;font:800 clamp(1.7rem,3.4vw,2.3rem)/1.15 var(--head);}
 .ac-small{color:var(--clay);font-size:.95rem;margin-top:1.4rem;}
-.ac-me p{font-size:1.2rem;max-width:46ch;margin-top:.8rem;}
 .ac-join{background:var(--sand);border:0 !important;scroll-margin-top:4rem;}
 .ac-join .wrap{display:grid;gap:2.2rem;}.ac-join .wrap>div p{margin-top:.8rem;font-size:1.15rem;}
 .ac-join form{display:grid;gap:1.1rem 1.25rem;}
