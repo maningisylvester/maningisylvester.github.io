@@ -638,3 +638,4 @@ section.brands+section{border-top:0;}
 .ac-join .wrap{grid-template-columns:1fr 1.5fr;gap:4rem;}.ac-join form{grid-template-columns:1fr 1fr;}.ac-join .wide,.ac-join .btn,.ac-join .ac-small{grid-column:1/-1;}
 }
 @media(min-width:900px) and (max-width:1060px){.site-head .nav-list{gap:.9rem;}.site-head .nav-list a{font-size:.95rem;white-space:nowrap;}.site-head .btn{padding-inline:1rem;white-space:nowrap;}.brand-name{white-space:nowrap;}}
+.ac-done{grid-column:1/-1;font:800 clamp(1.5rem,3vw,2rem)/1.2 var(--head);outline:0;}

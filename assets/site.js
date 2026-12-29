@@ -426,3 +426,23 @@
   q.addEventListener('input',run);
   tabs.forEach(function(b){b.addEventListener('click',function(){topic=b.dataset.t;tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b);});run();});});
 })();
+
+/* Darasa Digital waiting list: saves to a Google Form. data-form holds the form id, data-f on each field its entry number. */
+(function(){
+  var f=document.getElementById('acForm'); if(!f) return;
+  var m=document.getElementById('acMsg'),b=f.querySelector('button'),sel=document.getElementById('acCourse');
+  document.querySelectorAll('[data-course]').forEach(function(a){a.addEventListener('click',function(){sel.value=a.getAttribute('data-course');});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new URLSearchParams();
+    f.querySelectorAll('[data-f]').forEach(function(i){d.append('entry.'+i.getAttribute('data-f'),i.value.trim());});
+    b.disabled=true; b.textContent='Sending';
+    fetch('https://docs.google.com/forms/d/e/'+f.getAttribute('data-form')+'/formResponse',{method:'POST',mode:'no-cors',body:d}).then(function(){
+      if(typeof gtag==='function') gtag('event','waiting_list_signup',{course:sel.value});
+      f.innerHTML='<p class="ac-done" role="status" tabindex="-1">You\u2019re on the list. We\u2019ll email you the dates.</p>'; f.firstChild.focus();
+    }).catch(function(){
+      b.disabled=false; b.textContent='Join the waiting list';
+      m.textContent='That didn\u2019t send. Check your internet and try again, or message us on WhatsApp.';
+    });
+  });
+})();
