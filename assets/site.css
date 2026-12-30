@@ -730,3 +730,5 @@ img[src*="laziz-room"]{object-position:100% 50%;}
 .ct-s input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:#F6D3BC;}.ct-s input::-moz-range-track{height:8px;border-radius:8px;background:#F6D3BC;}
 .ct-s input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--ember);border:4px solid #fff;box-shadow:0 0 0 1px var(--line-2);}
 .ct-s input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ember);border:4px solid #fff;}
+/* the page you are on */
+.site-head .nav-list a[aria-current]{color:#C9510F;font-weight:800;}

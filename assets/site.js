@@ -10,6 +10,11 @@
     navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
+  /* Mark the page you are on. Client pages count as Work, articles as Blog. */
+  document.querySelectorAll('.nav-list a').forEach(function(l){
+    var h = l.getAttribute('href'), at = location.pathname;
+    if (h.indexOf('#') < 0 && (h === '/' ? at === '/' : at.indexOf(h) === 0)) l.setAttribute('aria-current', at === h ? 'page' : 'true');
+  });
   navBtn.addEventListener('click', function(){ setNav(!head.classList.contains('open')); });
   $('navPanel').addEventListener('click', function(e){ if (e.target.closest('a')) setNav(false); });
   document.addEventListener('keydown', function(e){
