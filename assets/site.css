@@ -535,7 +535,7 @@ section.brands+section{border-top:0;}
   .hub-start ol{margin-top:0;}
   .hub-start .wrap{display:grid;grid-template-columns:1fr 2fr;gap:3rem;}
 }
-.hub-start{background:var(--ember);}
+.hub-start{background:#fff;}
 .hub-side p{font-size:1.15rem;margin-top:.6rem;}
 .hub-start ol{margin-top:1.5rem;list-style:none;counter-reset:s;}
 .hub-start li{counter-increment:s;border-top:2px solid var(--ink);}
@@ -601,7 +601,7 @@ section.brands+section{border-top:0;}
 .ac-top h1{font:800 clamp(2.7rem,6.6vw,5rem)/1.02 var(--head);letter-spacing:-.035em;max-width:11ch;}
 .ac-top p{font-size:clamp(1.12rem,2vw,1.35rem);max-width:38ch;margin-top:1.3rem;}
 .ac-go{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:1.9rem;}
-.ac-price{background:var(--ember);border:0 !important;padding-block:clamp(1.8rem,4vw,2.6rem);}
+.ac-price{background:#fff;border:0 !important;padding-block:clamp(2.2rem,5vw,3.4rem) 0 !important;}
 .ac-price .wrap{display:grid;grid-template-columns:auto auto;gap:1.2rem 2.5rem;justify-content:start;align-items:end;}
 .ac-price b{display:block;font:800 clamp(2.1rem,6vw,3.6rem)/1 var(--head);letter-spacing:-.03em;white-space:nowrap;}
 .ac-price p{grid-column:1/-1;max-width:34ch;}
@@ -676,3 +676,12 @@ section.brands+section{border-top:0;}
 @media(min-width:800px){.ab-who .wrap{grid-template-columns:5fr 7fr;gap:5rem;align-items:end;}}
 .pc i{font-style:normal;}
 @media(min-width:1000px){.pc ul{overflow:visible;gap:1.5rem;}.pc li{flex:1 1 0;}.pc span{font-size:1.02rem;}}
+/* work page: same client photos as the home page */
+.wg{border:0 !important;padding-top:0 !important;}
+.wg ul{list-style:none;display:grid;gap:clamp(2.5rem,6vw,4.5rem) clamp(1.25rem,3vw,2.5rem);}
+.wg img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:18px;display:block;margin-bottom:1.2rem;}
+.wg li:last-child img{object-position:50% 25%;}
+.wg h2{font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:-.025em;line-height:1.1;}.wg p{font-size:1.15rem;color:var(--ink-2);margin:.45rem 0 .3rem;max-width:36ch;}
+.wg .lk{display:flex;flex-wrap:wrap;gap:0 1.75rem;}
+@media(min-width:700px){.wg ul{grid-template-columns:1fr 1fr;}}
+@media(min-width:800px){.ac-price p{max-width:none;}}
