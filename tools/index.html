@@ -93,7 +93,7 @@
 <meta name="twitter:image" content="https://maningisylvester.com/assets/og-card-5.jpg"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" type="image/svg+xml" href="/assets/icon.svg"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" crossorigin/>
-<link rel="stylesheet" href="/assets/site.css?v=18"/>
+<link rel="stylesheet" href="/assets/site.css?v=19"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -121,6 +121,7 @@
     </button>
     <nav class="nav-panel" id="navPanel" aria-label="Main">
       <ul class="nav-list">
+        <li><a href="/">Home</a></li>
         <li><a href="/tools/">Free check</a></li>
         <li><a href="/work/">Work</a></li>
         <li><a href="/services/">Services</a></li>
@@ -139,148 +140,56 @@
 
 <main id="main">
 
-<!-- ═══ 60-SECOND CHECK + OTA CALCULATOR (the only boxes on the page) ═══ -->
-<section class="tools-band" id="check" aria-labelledby="check-t">
-  <div class="wrap tools">
-    <div class="check-card">
-      <div class="check-intro has-gauge" id="checkIntro">
-        <div>
-                    <h1 class="h2" id="check-t">Where is your hotel losing bookings?</h1>
-          <p>Ten quick questions.</p>
-                  </div>
-        <svg class="gauge" id="gauge" viewBox="0 0 200 118" role="img" aria-labelledby="gaugeLabel">
-          <title id="gaugeLabel">Score gauge: not started</title>
-          <path class="track" d="M20 104 A80 80 0 0 1 180 104"/>
-          <path class="fill" id="gaugeFill" d="M20 104 A80 80 0 0 1 180 104" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="visibility:hidden"/>
-          <text class="gauge-num" id="gaugeNum" x="100" y="96" text-anchor="middle">&#8211;</text>
-          <text class="gauge-of" id="gaugeOf" x="100" y="112" text-anchor="middle">NOT STARTED</text>
-        </svg>
-      </div>
-
-      <!-- Shown when JavaScript is unavailable or fails: the check needs it, the conversation does not. -->
-      <div id="checkFallback" style="margin-top:1.1rem">
-        <a class="btn btn-ember" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20a%20quick%20check%20of%20where%20my%20hotel%20is%20losing%20direct%20bookings." target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-wa"/></svg>Ask us on WhatsApp instead
-        </a>
-      </div>
-      <button type="button" class="btn btn-ember" id="checkStart" style="margin-top:1.1rem" aria-controls="stepper" aria-expanded="false" hidden>Start the check</button>
-
-      <form id="stepper" class="stepper" hidden novalidate>
-        <div class="step-meta"><span class="step-count" id="stepCount">Question 1 of 10</span></div>
-        <div class="bar" aria-hidden="true"><i id="stepBar"></i></div>
-        <div id="qHost"></div>
-        <div class="step-nav">
-          <button type="button" class="linkbtn" id="stepBack">Back</button>
-          <button type="button" class="linkbtn" id="stepNext" disabled>Next</button>
-        </div>
-      </form>
-
-      <div id="result" class="result" hidden tabindex="-1">
-        <p class="result-band" id="resultBand"></p>
-        <p class="gaps-t" id="gapsTitle">Your biggest gaps</p>
-        <ul class="gaps" id="gaps"></ul>
-        <div class="field">
-          <label for="hotelName">Hotel name <span style="font-weight:400;color:var(--clay)">(optional)</span></label>
-          <input id="hotelName" name="hotel" type="text" autocomplete="organization" maxlength="80"/>
-        </div>
-        <div class="result-actions">
-          <a class="btn btn-ember btn-full" id="resultWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send my result on WhatsApp</a>
-          <button type="button" class="btn btn-ghost btn-full" id="retake">Retake the check</button>
-        </div>
-        <p class="next">Want the full picture? <a href="/services/#audit">Begin with an audit</a>: it reviews everything and gives you a prioritised plan.</p>
-      </div>
-      <p class="vh" aria-live="polite" id="announce"></p>
+<!-- Ten questions, one at a time. Question 1 is open from the start. -->
+<section class="ck" id="check" aria-labelledby="check-t"><div class="wrap">
+  <div class="ck-l"><h1 id="check-t">Where is your hotel losing bookings?</h1><p>Ten questions. About a minute.</p></div>
+  <div class="ck-r">
+    <div id="checkFallback"><a class="btn btn-ember" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20a%20quick%20check%20of%20where%20my%20hotel%20is%20losing%20direct%20bookings." target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+    <form id="stepper" hidden novalidate>
+      <div class="ck-bar" aria-hidden="true"><i id="stepBar"></i></div>
+      <p class="ck-n" id="stepCount">1 of 10</p>
+      <div id="qHost"></div>
+      <div class="ck-nav"><button type="button" id="stepBack">Back</button><button type="button" id="stepNext" disabled>Next</button></div>
+    </form>
+    <div id="result" class="ck-res" hidden tabindex="-1">
+      <p class="ck-score"><b id="resultN">0</b><span>out of 10<em id="resultBand"></em></span></p>
+      <h2 id="gapsTitle">Fix these first</h2>
+      <ol id="gaps"></ol>
+      <a class="btn btn-ember" id="resultWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send us this result</a>
+      <button type="button" id="retake">Start again</button>
     </div>
-
-    <!-- OTA calculator -->
-    <div class="check-card calc" id="calculator" role="region" aria-labelledby="calc-t">
-      <div class="check-intro">
-        <div>
-                    <h2 id="calc-t">What do booking sites cost you a year?</h2>
-          <p>Put in your numbers.</p>
-        </div>
-      </div>
-
-      <!-- Shown when JavaScript is unavailable or fails: the formula still works on paper. -->
-      <div id="calcFallback">
-        <p class="formula" style="margin-top:1rem">annual revenue = rooms × rate × occupancy × 365
-OTA revenue    = annual revenue × OTA share
-paid to OTAs   = OTA revenue × commission %
-kept if moved  = OTA revenue × shift % × commission %</p>
-        <p class="formula-note">This is before the cost of winning those bookings, so it is a ceiling, not profit. Commission base and rates vary by contract. Check yours.</p>
-        <a class="btn btn-ember" style="margin-top:1rem" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20to%20work%20out%20what%20OTA%20commission%20costs%20my%20hotel%20each%20year." target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-wa"/></svg>Work it out with us on WhatsApp
-        </a>
-      </div>
-
-      <form id="calcForm" hidden novalidate>
-        <div class="calc-top">
-          <p class="example" id="calcExample">Example figures. Replace them with yours.</p>
-          <fieldset class="calc-cur">
-            <legend class="vh">Currency for the nightly rate</legend>
-            <label><input type="radio" name="cCur" value="USD" checked/><span>USD</span></label>
-            <label><input type="radio" name="cCur" value="KES"/><span>KES</span></label>
-          </fieldset>
-        </div>
-        <div class="sentence">
-          <p>My hotel has
-            <span class="cfield"><label class="vh" for="cRooms">Rooms</label><input id="cRooms" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="20" size="3" data-min="1" data-max="1000" data-name="Rooms" aria-describedby="cRoomsHint"/></span>
-            rooms at <span class="u" data-calc-cur>USD</span>
-            <span class="cfield"><label class="vh" for="cRate">Average nightly rate</label><input id="cRate" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="80" size="6" data-min="1" data-max="9999999" data-name="Rate" aria-describedby="cRateHint"/></span>
-            a night,
-            <span class="cfield"><label class="vh" for="cOcc">Average occupancy, percent</label><input id="cOcc" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="60" size="3" data-min="1" data-max="100" data-name="Occupancy" aria-describedby="cOccHint"/></span>% full,
-            <span class="cfield"><label class="vh" for="cShare">Booked through agents, percent</label><input id="cShare" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="40" size="3" data-min="0" data-max="100" data-name="OTA share" aria-describedby="cShareHint"/></span>% booked through agents.</p>
-          <p class="hint" id="cRoomsHint"></p><p class="hint" id="cRateHint"></p><p class="hint" id="cOccHint"></p><p class="hint" id="cShareHint"></p>
-        </div>
-        <div class="slider">
-          <div class="slider-head"><label for="cComm">OTA commission</label><output id="cCommOut" for="cComm">18%</output></div>
-          <input id="cComm" type="range" min="10" max="25" step="0.5" value="18" aria-valuetext="18 percent"/>
-        </div>
-        <fieldset class="whatif">
-          <legend>What-if: move this share of OTA bookings direct</legend>
-          <div class="seg">
-            <label><input type="radio" name="cShift" value="10"/><span>10%</span></label>
-            <label><input type="radio" name="cShift" value="20" checked/><span>20%</span></label>
-            <label><input type="radio" name="cShift" value="30"/><span>30%</span></label>
-          </div>
-        </fieldset>
-
-        <div class="calc-out" id="calcOut">
-          <p class="headline" id="cHead">With these example figures, about <span class="m">$25,000</span> a year would go to OTA commission.</p>
-          <div class="split">
-            <svg class="ring" viewBox="0 0 200 118" aria-hidden="true">
-              <path class="base" id="ringBase" d="M20 104 A80 80 0 0 1 180 104"/>
-              <path class="kept" id="ringKept" d="M20 104 A80 80 0 0 1 180 104" pathLength="100" stroke-dasharray="100" stroke-dashoffset="80"/>
-              <text class="ring-num" id="ringNum" x="100" y="94" text-anchor="middle">20%</text>
-              <text class="ring-of" x="100" y="112" text-anchor="middle">WHAT-IF</text>
-            </svg>
-            <div>
-              <p class="second" id="cSecond">What-if: moving 20% of those bookings direct would keep about <span class="m">$5,000</span> a year.</p>
-            </div>
-          </div>
-          <p class="legend"><span><i style="background:var(--ember)"></i>Paid to OTAs</span><span><i style="background:var(--ink)"></i>Kept in the what-if</span></p>
-          <p class="caveat">Estimate before marketing costs. Check your commission rate.</p>
-        </div>
-        <p class="vh" aria-live="polite" id="calcLive"></p>
-
-        <div class="field" style="margin:.9rem 0 .75rem">
-          <label for="calcHotel">Hotel name <span style="font-weight:400;color:var(--clay)">(optional)</span></label>
-          <input id="calcHotel" type="text" autocomplete="organization" maxlength="80"/>
-        </div>
-        <a class="btn btn-ember btn-full" id="calcWa" href="https://wa.me/254702256764" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send these figures on WhatsApp</a>
-
-        <details class="how">
-          <summary>How this is calculated<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
-          <p class="formula">annual revenue = rooms × rate × occupancy × 365
-OTA revenue    = annual revenue × OTA share
-paid to OTAs   = OTA revenue × commission %
-kept if moved  = OTA revenue × shift % × commission %</p>
-          <p class="formula-note">Figures are rounded to the nearest 1,000. The shift is a what-if scenario, not a forecast.</p>
-        </details>
-      </form>
-    </div>
+    <p class="vh" aria-live="polite" id="announce"></p>
   </div>
-</section>
+</div></section>
+
+<section class="ct" id="calculator" aria-labelledby="calc-t"><div class="wrap">
+  <h2 id="calc-t">What do booking sites cost you a year?</h2>
+  <div id="calcFallback"><p>Rooms × price × occupancy × 365 × share from booking sites × commission.</p>
+    <a class="btn btn-ember" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20to%20work%20out%20what%20OTA%20commission%20costs%20my%20hotel%20each%20year." target="_blank" rel="noopener">Work it out with us on WhatsApp</a></div>
+  <form id="calcForm" hidden novalidate>
+    <div class="ct-in">
+      <fieldset class="ct-cur"><legend class="vh">Currency</legend>
+        <label><input type="radio" name="cCur" value="USD" checked/><span>USD</span></label><label><input type="radio" name="cCur" value="KES"/><span>KES</span></label></fieldset>
+      <div class="ct-f"><label for="cRooms">Rooms</label><input id="cRooms" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="20" data-min="1" data-max="1000" data-name="Rooms" aria-describedby="cRoomsHint"/><p id="cRoomsHint"></p></div>
+      <div class="ct-f"><label for="cRate">Price a night, <span data-calc-cur>USD</span></label><input id="cRate" type="text" inputmode="numeric" autocomplete="off" maxlength="11" value="80" data-min="1" data-max="9999999" data-name="Rate" aria-describedby="cRateHint"/><p id="cRateHint"></p></div>
+      <div class="ct-f"><label for="cOcc">Rooms full, %</label><input id="cOcc" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="60" data-min="1" data-max="100" data-name="Occupancy" aria-describedby="cOccHint"/><p id="cOccHint"></p></div>
+      <div class="ct-f"><label for="cShare">From booking sites, %</label><input id="cShare" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="40" data-min="0" data-max="100" data-name="OTA share" aria-describedby="cShareHint"/><p id="cShareHint"></p></div>
+      <div class="ct-s"><label for="cComm">Their commission</label><output id="cCommOut" for="cComm">18%</output><input id="cComm" type="range" min="10" max="25" step="0.5" value="18" aria-valuetext="18 percent"/></div>
+    </div>
+    <div class="ct-out" id="calcOut">
+      <p id="calcExample">With these example numbers</p>
+      <p class="ct-big" id="cHead">$25,000</p>
+      <p class="ct-yr" id="cYr">a year goes to booking sites</p>
+      <div class="ct-bar" aria-hidden="true"><i id="cBar"></i></div>
+      <fieldset class="ct-shift"><legend>If guests booked this share directly</legend>
+        <label><input type="radio" name="cShift" value="10"/><span>10%</span></label><label><input type="radio" name="cShift" value="20" checked/><span>20%</span></label><label><input type="radio" name="cShift" value="30"/><span>30%</span></label></fieldset>
+      <p class="ct-keep" id="cSecond">You keep about $5,000 a year.</p>
+      <a class="btn btn-ember" id="calcWa" href="https://wa.me/254702256764" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Talk to us about this</a>
+      <p class="ct-note">An estimate, before what you spend on marketing.</p>
+      <p class="vh" aria-live="polite" id="calcLive"></p>
+    </div>
+  </form>
+</div></section>
 
 </main>
 
@@ -291,12 +200,14 @@ kept if moved  = OTA revenue × shift % × commission %</p>
       
     </div>
     <div>
-      <p class="foot-t">Work</p>
+      <p class="foot-t">Pages</p>
       <ul class="foot-l">
+        <li><a href="/">Home</a></li>
         <li><a href="/tools/">Free check</a></li>
         <li><a href="/work/">Work</a></li>
         <li><a href="/services/">Services</a></li>
         <li><a href="/blog/">Blog</a></li>
+        <li><a href="/academy/">Academy</a></li>
         <li><a href="/marque/">Marque tools</a></li>
         <li><a href="/about/">About</a></li>
       </ul>
@@ -318,6 +229,6 @@ kept if moved  = OTA revenue × shift % × commission %</p>
   <a class="btn sticky-wa" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
-<script src="/assets/site.js?v=15"></script>
+<script src="/assets/site.js?v=16"></script>
 </body>
 </html>

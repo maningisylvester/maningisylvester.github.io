@@ -33,7 +33,7 @@
   }
 
   var GREETING = 'Hi Maningi';
-  if ($('checkStart')) {
+  if ($('stepper')) {
   /* ── 60-second visibility check ──
      Client-side only. Nothing leaves the page unless the owner taps the
      WhatsApp button, and nothing is stored. Questions are equal weight;
@@ -41,42 +41,24 @@
      not using it. Gaps are ranked by booking impact (rank, lower = bigger). */
   
   var Q = [
-    {q:'Are your opening hours, phone number and address identical on Google, Instagram and your website?', gap:'Contact details differ across Google, Instagram and your site', rank:4},
-    {q:'Have you claimed your Google Business Profile, with photos from the last 12 months?', gap:'Google Business Profile unclaimed or photos out of date', rank:3},
-    {q:'Have you claimed and do you manage your TripAdvisor and OTA listings yourself?', gap:'TripAdvisor and OTA listings not claimed or managed', rank:10},
-    {q:'Do you have 50 or more Google reviews?', gap:'Fewer than 50 Google reviews', rank:7},
-    {q:'Do you reply to your reviews, good and bad?', gap:'Reviews go unanswered', rank:8},
-    {q:'Can a guest reach your direct booking link in one tap on their phone?', gap:'No one-tap direct booking link on mobile', rank:1},
-    {q:'Does your website load quickly on mobile data?', gap:'Website is slow on mobile data', rank:5},
-    {q:'Does your website have a WhatsApp click-to-chat button?', gap:'No WhatsApp click-to-chat on your website', rank:6},
-    {q:'Do you collect guest emails or phone numbers for repeat marketing?', gap:'Guest contacts not collected for repeat stays', rank:9},
-    {q:'Do you track which bookings come from which marketing channel?', gap:'Booking conversions are not tracked', rank:2}
+    {q:'Are your opening hours, phone number and address identical on Google, Instagram and your website?', gap:'Make your contact details match on Google, Instagram and your website', rank:4},
+    {q:'Have you claimed your Google Business Profile, with photos from the last 12 months?', gap:'Claim your Google Business Profile and add new photos', rank:3},
+    {q:'Do you run your TripAdvisor and booking site listings yourself?', gap:'Claim your TripAdvisor and booking site listings', rank:10},
+    {q:'Do you have 50 or more Google reviews?', gap:'Get to 50 Google reviews', rank:7},
+    {q:'Do you reply to your reviews, good and bad?', gap:'Reply to your reviews', rank:8},
+    {q:'Can a guest reach your direct booking link in one tap on their phone?', gap:'Add a booking link guests can open in one tap', rank:1},
+    {q:'Does your website load quickly on mobile data?', gap:'Make your website faster on mobile data', rank:5},
+    {q:'Does your website have a WhatsApp click-to-chat button?', gap:'Add a WhatsApp button to your website', rank:6},
+    {q:'Do you collect guest emails or phone numbers for repeat marketing?', gap:'Collect guest emails or phone numbers', rank:9},
+    {q:'Do you track which bookings come from which marketing channel?', gap:'Track where your bookings come from', rank:2}
   ];
   var CHOICES = [['yes','Yes'],['no','No'],['unsure','Not sure']];
   var BANDS = [{min:8,label:'Solid'},{min:5,label:'Getting there'},{min:0,label:'Likely leaking bookings'}];
 
   var answers = new Array(Q.length), idx = 0;
-  var startBtn=$('checkStart'), stepper=$('stepper'), host=$('qHost'), back=$('stepBack'),
-      result=$('result'), gauge=$('gauge'), gFill=$('gaugeFill'), gNum=$('gaugeNum'), announce=$('announce');
+  var stepper=$('stepper'), host=$('qHost'), back=$('stepBack'), result=$('result'), announce=$('announce');
 
   function score(){ return answers.filter(function(a){ return a === 'yes'; }).length; }
-  /* Three explicit gauge states, so a number is never shown as a score
-     before the owner has finished:
-       idle      empty arc, a dash, "NOT STARTED"
-       progress  arc fills with Yes answers so far, labelled "YES SO FAR"
-       done      final score, labelled "OUT OF 10" */
-  function setGauge(state, n){
-    n = state === 'idle' ? 0 : Math.max(0, Math.min(10, n|0));
-    gFill.setAttribute('stroke-dashoffset', String(100 - n*10));
-    /* A zero-length dash with a round cap still paints a dot, so hide the fill outright at zero. */
-    gFill.style.visibility = n === 0 ? 'hidden' : 'visible';
-    gNum.textContent = state === 'idle' ? '\u2013' : String(n);
-    $('gaugeOf').textContent = state === 'idle' ? 'NOT STARTED' : state === 'progress' ? 'YES SO FAR' : 'OUT OF 10';
-    $('gaugeLabel').textContent = state === 'idle' ? 'Score gauge: not started'
-      : state === 'progress' ? 'Score gauge: ' + n + ' yes answers so far' : 'Score gauge: ' + n + ' out of 10';
-  }
-  setGauge('idle');
-
   function renderQ(){
     var item = Q[idx];
     host.innerHTML = '';
@@ -92,9 +74,9 @@
       inp.addEventListener('change', function(){ choose(c[0]); });
     });
     fs.appendChild(wrap); host.appendChild(fs);
-    $('stepCount').textContent = 'Question ' + (idx+1) + ' of ' + Q.length;
-    $('stepBar').style.width = (idx/Q.length*100) + '%';
-    back.disabled = idx === 0;
+    $('stepCount').textContent = (idx+1) + ' of ' + Q.length;
+    $('stepBar').style.width = ((idx+1)/Q.length*100) + '%';
+    back.hidden = idx === 0;
     $('stepNext').disabled = !answers[idx];
     $('stepNext').textContent = idx === Q.length-1 ? 'See my result' : 'Next';
   }
@@ -112,7 +94,7 @@
     if (idx < Q.length-1){ idx++; renderQ(); focusFirst(); } else { finish(); }
   }
   function choose(v){
-    answers[idx] = v; setGauge('progress', score()); $('stepNext').disabled = false;
+    answers[idx] = v; $('stepNext').disabled = false;
     if (viaArrow) return;
     clearTimeout(advTimer);
     advTimer = setTimeout(advance, reduce ? 0 : 280);
@@ -129,18 +111,16 @@
     return g.slice(0,3);
   }
   function waHref(){
-    var n = score(), band = bandFor(n), gaps = topGaps(), hotel = $('hotelName').value.trim();
-    var msg = GREETING + ', I did your 60-second visibility check' + (hotel ? ' for ' + hotel : '') + '. ' +
+    var n = score(), band = bandFor(n), gaps = topGaps(), msg = GREETING + ', I did your free check. ' +
               'My score: ' + n + '/10 (' + band + ').' +
-              (gaps.length ? ' Top gaps: ' + gaps.map(function(x){ return x.t; }).join('; ') + '.' : '') +
-              ' Can we talk about fixing them?';
+              (gaps.length ? ' To fix first: ' + gaps.map(function(x){ return x.t; }).join('; ') + '.' : '') +
+              ' Can we talk about it?';
     return 'https://wa.me/254702256764?text=' + encodeURIComponent(msg);
   }
   function finish(){
     var n = score(), band = bandFor(n), gaps = topGaps();
-    stepper.hidden = true; result.hidden = false; setGauge('done', n);
-    $('stepBar').style.width = '100%';
-    var b = $('resultBand'); b.textContent = n + '/10 · ' + band; b.className = 'result-band' + (n < 5 ? ' low' : '');
+    stepper.hidden = true; result.hidden = false;
+    $('resultN').textContent = n; $('resultBand').textContent = band;
     var ul = $('gaps'); ul.innerHTML = '';
     $('gapsTitle').hidden = !gaps.length;
     gaps.forEach(function(x){
@@ -149,28 +129,19 @@
       if (x.unsure){ var em=document.createElement('em'); em.textContent=' (you were not sure)'; li.appendChild(em); }
       ul.appendChild(li);
     });
-    if (!gaps.length){ var li=document.createElement('li'); li.textContent='No gaps ticked. Worth confirming with a full audit.'; ul.appendChild(li); }
+    if (!gaps.length){ var li=document.createElement('li'); li.textContent='Nothing obvious. A full audit can confirm it.'; ul.appendChild(li); }
     $('resultWa').href = waHref();
-    announce.textContent = 'Your score is ' + n + ' out of 10: ' + band + '.' + (gaps.length ? ' Biggest gaps: ' + gaps.map(function(x){return x.t;}).join('; ') + '.' : '');
+    announce.textContent = 'Your score is ' + n + ' out of 10: ' + band + '.' + (gaps.length ? ' Fix first: ' + gaps.map(function(x){return x.t;}).join('; ') + '.' : '');
     result.focus({preventScroll:true});
   }
   $('stepNext').addEventListener('click', function(){ if (answers[idx]) advance(); });
-  $('hotelName').addEventListener('input', function(){ $('resultWa').href = waHref(); });
   back.addEventListener('click', function(){ if (idx > 0){ clearTimeout(advTimer); idx--; renderQ(); focusFirst(); } });
   $('retake').addEventListener('click', function(){
-    answers = new Array(Q.length); idx = 0; setGauge('idle');
+    answers = new Array(Q.length); idx = 0;
     result.hidden = true; stepper.hidden = false; renderQ(); focusFirst();
   });
-  startBtn.addEventListener('click', function(){
-    startBtn.hidden = true; startBtn.setAttribute('aria-expanded','true');
-    stepper.hidden = false; setGauge('progress', score());
-    renderQ(); focusFirst();
-  });
-  addEventListener('pageshow', function(e){
-    if (e.persisted && stepper.hidden && result.hidden){ answers = new Array(Q.length); idx = 0; setGauge('idle'); }
-  });
-  /* JS is running: swap the plain WhatsApp fallback for the interactive check. */
-  $('checkFallback').hidden = true; startBtn.hidden = false;
+  /* JS is running: swap the plain WhatsApp fallback for question 1. */
+  $('checkFallback').hidden = true; stepper.hidden = false; renderQ();
 
 
   }
@@ -196,7 +167,7 @@
        the result is worded as an example and the WhatsApp message carries no
        figures. Any edit flips this for good, even if the value is set back to
        the example, because by then the visitor has chosen it. */
-    function markEdited(){ edited = true; $('calcExample').hidden = true; }
+    function markEdited(){ edited = true; $('calcExample').textContent = 'With your numbers'; }
     var F = { rooms:$('cRooms'), rate:$('cRate'), occupancy:$('cOcc'), otaShare:$('cShare') };
     var money = function(v){ return (CUR === 'KES' ? 'KES ' : '$') + v.toLocaleString('en-US'); };
     var about = function(v){ var k = Math.round(v / 1000) * 1000; return (v > 0 && k === 0) ? 'less than ' + money(1000) : 'about ' + money(k); };
@@ -241,37 +212,27 @@
       var comm = +$('cComm').value, shift = shiftVal();
       $('cCommOut').textContent = comm + '%';
       $('cComm').setAttribute('aria-valuetext', comm + ' percent');
-      $('ringNum').textContent = shift + '%';
-      var head = $('cHead'), second = $('cSecond'), base = $('ringBase'), kept = $('ringKept');
+      var head = $('cHead'), second = $('cSecond'), bar = $('cBar');
       if (!allOk){
-        head.textContent = 'Add your figures above to see the result.';
-        second.textContent = '';
-        base.classList.add('zero'); kept.style.visibility = 'hidden';
+        head.textContent = '\u2013'; second.textContent = 'Fill in every number to see the result.'; bar.style.width = '0';
         $('calcWa').href = 'https://wa.me/254702256764?text=' + encodeURIComponent(GREETING + ', I would like to work out what OTA commission costs my hotel each year.');
         announce2('Add your figures to see the result.');
         return;
       }
       var res = otaMaths({rooms:vals.rooms, rate:vals.rate, occupancy:vals.occupancy, otaShare:vals.otaShare, commission:comm, shift:shift});
-      head.innerHTML = ''; second.innerHTML = '';
       var p1 = about(res.paid), p2 = about(res.kept);
       var cap = function(t){ return t.charAt(0).toUpperCase() + t.slice(1); };
-      if (edited) head.append(cap(p1.split(/(?=KES|\$)/)[0]), mono(p1.replace(/^.*?(?=KES|\$)/, '')), ' a year in commission.');
-      else head.append('Example: ' + p1.split(/(?=KES|\$)/)[0], mono(p1.replace(/^.*?(?=KES|\$)/, '')), ' a year in commission.');
-      second.append('Move ' + shift + '% direct and keep ' + p2.split(/(?=KES|\$)/)[0], mono(p2.replace(/^.*?(?=KES|\$)/, '')), ' a year.');
-      var zero = res.paid <= 0;
-      base.classList.toggle('zero', zero);
-      kept.style.visibility = zero ? 'hidden' : 'visible';
-      kept.setAttribute('stroke-dashoffset', String(100 - shift));
-      var hotel = $('calcHotel').value.trim();
+      head.textContent = res.paid > 0 && res.paid < 500 ? 'Under ' + money(1000) : p1.replace(/^about /, '');
+      second.textContent = 'You keep ' + p2 + ' a year.';
+      bar.style.width = (res.paid > 0 ? shift : 0) + '%';
       var msg = edited
-        ? GREETING + ', I ran the commission calculator' + (hotel ? ' for ' + hotel : '') + '. ' +
-          cap(p1) + ' a year goes to OTAs on ' + vals.rooms.toLocaleString('en-US') + (vals.rooms === 1 ? ' room' : ' rooms') +
+        ? GREETING + ', I ran the commission calculator' + '. ' +
+          cap(p1) + ' a year goes to booking sites on ' + vals.rooms.toLocaleString('en-US') + (vals.rooms === 1 ? ' room' : ' rooms') +
           '. I would like to talk about moving some of that direct.'
         : GREETING + ", I tried the commission calculator and I'd like to talk about getting more direct bookings.";
       $('calcWa').href = 'https://wa.me/254702256764?text=' + encodeURIComponent(msg);
-      announce2(head.textContent + ' ' + second.textContent);
+      announce2(head.textContent + ' a year goes to booking sites. ' + second.textContent);
     }
-    function mono(t){ var s = document.createElement('span'); s.className = 'm'; s.textContent = t; return s; }
     /* The visible result updates instantly; the spoken version waits for a pause in typing. */
     function announce2(t){ clearTimeout(liveTimer); liveTimer = setTimeout(function(){ $('calcLive').textContent = t; }, 700); }
 
@@ -294,7 +255,6 @@
     });
     $('cComm').addEventListener('input', function(){ markEdited(); recalc(); });
     calcForm.querySelectorAll('input[name="cShift"]').forEach(function(x){ x.addEventListener('change', function(){ markEdited(); recalc(); }); });
-    $('calcHotel').addEventListener('input', recalc);
     calcForm.addEventListener('submit', function(e){ e.preventDefault(); });
     /* The calculator's own KES/USD selector. Switching never converts and never
        counts as an edit: only an untouched example rate is swapped. */
@@ -317,6 +277,8 @@
      and (2) a proof figure, or the open check, reaching into the bar's strip,
      so a screenshot, its caption or the check's controls are never covered. */
   var sticky = $('sticky');
+  /* On the class page the bar joins the waiting list instead of booking a call. */
+  if (sticky && $('join')){ var sb = sticky.querySelector('.btn-ember'); sb.textContent = 'Join the waiting list'; sb.href = '#join'; sb.removeAttribute('target'); }
   if (sticky && 'IntersectionObserver' in window){
     var BAR_ZONE = 170, onScreen = 0, ticking = false,
         proofs = [].slice.call(document.querySelectorAll('.proof, .readout, #stepper, #result, #calcForm'));
