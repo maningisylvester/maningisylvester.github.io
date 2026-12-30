@@ -1,0 +1,21 @@
+---
+layout: site
+title: Google ad checker
+description: Paste your Google ad and see which lines are too long, what Google may reject and how it could look. Free, no sign-up.
+---
+<section class="tw ad"><div class="wrap"><h1>Check your Google ad before you pay for it</h1><div class="g">
+<form id="adForm" novalidate>
+<label for="adH">Headlines, one on each line</label><textarea id="adH" rows="7">Garden Hotel in Nairobi
+Breakfast Included
+Book Direct on Our Website
+Free Parking and Airport Transfers Daily</textarea>
+<label for="adD">Descriptions, one on each line</label><textarea id="adD" rows="5">Quiet rooms ten minutes from the city. Breakfast and Wi-Fi are included in every stay.
+Book on our website and pay when you arrive.</textarea>
+<label for="adU">Your website</label><input id="adU" type="text" inputmode="url" autocomplete="off" value="yourhotel.com"/>
+<button type="button" class="tb" id="adClear">Clear the example</button></form>
+<div class="out"><h2 id="adSum" role="status"></h2><ul class="fx" id="adFix"></ul>
+<h2>Length</h2><ul class="ln" id="adLen"></ul>
+<h2>How it could look</h2><div class="ap" id="adPv"><span></span><b></b><p></p></div><button type="button" class="tb" id="adMix">Show another mix</button></div>
+</div></div></section>
+<p class="tm wrap"><a class="textlink" href="/tools/">All free tools</a></p>
+<script src="/assets/tools.js?v=1" defer></script>

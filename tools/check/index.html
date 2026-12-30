@@ -1,0 +1,26 @@
+---
+layout: site
+title: Free hotel check
+description: Ten quick questions that show where your hotel is losing direct bookings.
+---
+<section class="ck" id="check" aria-labelledby="check-t"><div class="wrap">
+  <div class="ck-l"><h1 id="check-t">Where is your hotel losing bookings?</h1><p>Ten questions. About a minute.</p></div>
+  <div class="ck-r">
+    <div id="checkFallback"><a class="btn btn-ember" href="https://wa.me/254702256764?text=Hi%20Maningi%2C%20I%27d%20like%20a%20quick%20check%20of%20where%20my%20hotel%20is%20losing%20direct%20bookings." target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+    <form id="stepper" hidden novalidate>
+      <div class="ck-bar" aria-hidden="true"><i id="stepBar"></i></div>
+      <p class="ck-n" id="stepCount">1 of 10</p>
+      <div id="qHost"></div>
+      <div class="ck-nav"><button type="button" id="stepBack">Back</button><button type="button" id="stepNext" disabled>Next</button></div>
+    </form>
+    <div id="result" class="ck-res" hidden tabindex="-1">
+      <p class="ck-score"><b id="resultN">0</b><span>out of 10<em id="resultBand"></em></span></p>
+      <h2 id="gapsTitle">Fix these first</h2>
+      <ol id="gaps"></ol>
+      <a class="btn btn-ember" id="resultWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send us this result</a>
+      <button type="button" id="retake">Start again</button>
+    </div>
+    <p class="vh" aria-live="polite" id="announce"></p>
+  </div>
+</div></section>
+<p class="tm wrap"><a class="textlink" href="/tools/">All free tools</a></p>

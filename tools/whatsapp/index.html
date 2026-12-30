@@ -1,0 +1,15 @@
+---
+layout: site
+title: WhatsApp link and QR code
+description: Make a WhatsApp link and a QR code guests can scan to message your hotel. Free, no sign-up.
+---
+<section class="tw"><div class="wrap"><h1>Make a WhatsApp link and QR code</h1><div class="g">
+<form id="waForm" novalidate>
+<label for="waNum">Your WhatsApp number, with country code</label><input id="waNum" type="tel" inputmode="tel" autocomplete="tel" placeholder="+254 700 000 000" aria-describedby="waErr"/><p class="er" id="waErr" role="status"></p>
+<label for="waMsg">What should their message say?</label><textarea id="waMsg" rows="3" maxlength="300">Hello, I would like to book a room.</textarea>
+<p class="ti">Guests can change it before they send it. Print the code for reception, rooms and menus.</p></form>
+<div class="out" data-out><canvas class="off" width="1200" height="1200" role="img" aria-label="QR code"></canvas><p class="em">Type your number and your code shows here.</p><div class="ok" hidden><p class="lk"></p><div class="ac-go"><button type="button" class="btn btn-ember" data-copy>Copy the link</button><button type="button" class="tb" data-png="whatsapp-qr-code.png">Download the QR code</button><a class="textlink" data-try target="_blank" rel="noopener">Test it</a></div></div></div>
+</div></div></section>
+<p class="tm wrap"><a class="textlink" href="/tools/">All free tools</a></p>
+<script src="/assets/qr.js" defer></script>
+<script src="/assets/tools.js?v=1" defer></script>

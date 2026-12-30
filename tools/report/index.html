@@ -1,0 +1,18 @@
+---
+layout: site
+title: Marketing report
+description: Type in your numbers and get a clean marketing report for your hotel that you can print or save as a PDF. Free, no sign-up.
+---
+<section class="tw rp"><div class="wrap"><h1>Make a marketing report</h1><div class="g">
+<form id="rpForm" novalidate>
+<label for="rpName">Business name</label><input id="rpName" type="text" maxlength="80" autocomplete="organization"/>
+<div class="f2"><div><label for="rpA">From</label><input id="rpA" type="date"/></div><div><label for="rpB">To</label><input id="rpB" type="date"/></div>
+<div><label for="rpBy">Prepared by</label><input id="rpBy" type="text" maxlength="60" autocomplete="name"/></div><div><label for="rpCur">Currency</label><select id="rpCur"><option>KES</option><option>USD</option><option>EUR</option><option>GBP</option></select></div></div>
+<p class="ti">Fill in only what you have. We work out the click rates and costs.</p>
+<div id="rpFields"></div>
+<label for="rpWin">What went well, one on each line</label><textarea id="rpWin" rows="3"></textarea>
+<label for="rpNext">What happens next, one on each line</label><textarea id="rpNext" rows="3"></textarea></form>
+<div class="out"><div class="sheet" id="rpOut"></div><div class="ac-go pr" id="rpDo"><button type="button" class="btn btn-ember" id="rpPrint">Print or save as PDF</button></div></div>
+</div></div></section>
+<p class="tm wrap"><a class="textlink" href="/tools/">All free tools</a></p>
+<script src="/assets/tools.js?v=1" defer></script>
