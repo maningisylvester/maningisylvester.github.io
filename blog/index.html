@@ -17,7 +17,7 @@ description: A free knowledge hub on Google Ads, Meta Ads, SEO, social media, em
 {% endfor %}</ul></div></section>
 
 <section class="hub-start" data-hub><div class="wrap"><div class="hub-side"><h2>Start here</h2><p>New to this? Read these in order.</p></div><ol>
-{% for p in guides %}<li data-topic="{{ p.topic }}{% if p.also %},{{ p.also }}{% endif %}"><a href="{{ p.url }}"><h3>{{ p.title }}</h3><p>{{ p.description }}</p></a></li>
+{% for p in guides %}<li data-topic="{{ p.topic }}{% if p.also %},{{ p.also }}{% endif %}"><a href="{{ p.url }}"><h3>{{ p.title }}</h3><p hidden>{{ p.description }}</p></a></li>
 {% endfor %}</ol></div></section>
 
 <section class="hub-words" id="words" data-hub><div class="wrap"><h2>What the words mean</h2><div class="words">

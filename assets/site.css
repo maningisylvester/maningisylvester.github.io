@@ -536,13 +536,6 @@ section.brands+section{border-top:0;}
 }
 .hub-start{background:#fff;}
 .hub-side p{font-size:1.15rem;margin-top:.6rem;}
-.hub-start ol{margin-top:1.5rem;list-style:none;counter-reset:s;}
-.hub-start li{counter-increment:s;border-top:2px solid var(--ink);}
-.hub-start li a{display:grid;grid-template-columns:3.2rem 1fr;padding:1.25rem 0 1.4rem;}
-.hub-start li a::before{content:counter(s);font:800 2rem/1 var(--head);grid-row:span 2;}
-.hub-start.few li a::before{content:"";display:none;}.hub-start.few li a{display:block;}
-.hub-start h3{font-size:clamp(1.35rem,2.6vw,1.75rem);}
-.hub-start li p{margin-top:.35rem;}
 .words{margin-top:1.5rem;}
 .words details{border-top:1px solid var(--line-2);break-inside:avoid;}
 .words summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font:600 1.15rem var(--body);}
@@ -732,3 +725,9 @@ img[src*="laziz-room"]{object-position:100% 50%;}
 .ct-s input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ember);border:4px solid #fff;}
 /* the page you are on */
 .site-head .nav-list a[aria-current]{color:#C9510F;font-weight:800;}
+/* Start here: numbered titles, no lines */
+.hub-start ol{list-style:none;counter-reset:s;display:grid;gap:1.15rem;margin-top:1.4rem;}
+.hub-start li{counter-increment:s;}.hub-start li a{padding:.15rem 0;}
+.hub-start h3{font-size:clamp(1.55rem,3.4vw,2.6rem);line-height:1.14;letter-spacing:-.025em;}
+.hub-start h3::before{content:counter(s) ". ";}.hub-start.few h3::before{content:none;}
+@media(min-width:900px){.hub-start ol{margin-top:0;gap:1.3rem;}}
