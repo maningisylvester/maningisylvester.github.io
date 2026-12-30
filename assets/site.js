@@ -363,12 +363,33 @@
 (function(){
   var GA_ID='G-M06HX6D1C0';
   if(!/^G-[A-Z0-9]+$/.test(GA_ID)||!/(^|\.)maningisylvester\.com$/.test(location.hostname))return;
-  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
-  window.dataLayer=window.dataLayer||[];
+  /* Analytics only loads after the visitor chooses Accept. */
+  var KEY='cookies',on=false,bar;
+  function read(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function save(v){try{localStorage.setItem(KEY,v);}catch(e){}}
   function gtag(){dataLayer.push(arguments);}
-  gtag('js',new Date());gtag('config',GA_ID);
+  function start(){
+    window['ga-disable-'+GA_ID]=false; if(on)return; on=true;
+    window.dataLayer=window.dataLayer||[]; window.gtag=gtag;
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+    gtag('js',new Date());gtag('config',GA_ID);
+  }
+  function stop(){
+    window['ga-disable-'+GA_ID]=true;
+    document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
+      if(/^_ga/.test(n))['',';domain=.maningisylvester.com'].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d;});});
+  }
+  function close(v){save(v);if(v==='yes')start();else stop();bar.remove();bar=null;document.body.classList.remove('has-cookies');}
+  function ask(focus){
+    if(bar)return; bar=document.createElement('div'); bar.className='cookies'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Cookies');
+    bar.innerHTML='<p>Can we use Google Analytics cookies to see which pages people visit? <a href="/privacy/">Read more</a></p><div><button type="button" class="btn">Decline</button><button type="button" class="btn">Accept</button></div>';
+    var b=bar.querySelectorAll('button'); b[0].addEventListener('click',function(){close('no');}); b[1].addEventListener('click',function(){close('yes');});
+    document.body.appendChild(bar); document.body.classList.add('has-cookies'); if(focus)b[0].focus();
+  }
+  document.querySelectorAll('[data-cookies]').forEach(function(x){x.addEventListener('click',function(){ask(true);});});
+  var v=read(); if(v==='yes')start(); else if(v!=='no')ask();
   document.addEventListener('click',function(e){
-    var t=e.target.closest&&e.target.closest('a,button'); if(!t)return;
+    var t=e.target.closest&&e.target.closest('a,button'); if(!t||!on)return;
     if(t.id==='checkStart')gtag('event','check_start');
     var h=t.getAttribute('href')||'';
     if(h.indexOf('wa.me/')>-1){
