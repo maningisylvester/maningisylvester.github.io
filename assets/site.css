@@ -685,3 +685,4 @@ section.brands+section{border-top:0;}
 .wg .lk{display:flex;flex-wrap:wrap;gap:0 1.75rem;}
 @media(min-width:700px){.wg ul{grid-template-columns:1fr 1fr;}}
 @media(min-width:800px){.ac-price p{max-width:none;}}
+img[src*="laziz-room"]{object-position:100% 50%;}
