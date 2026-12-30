@@ -770,3 +770,18 @@ img[src*="laziz-room"]{object-position:100% 50%;}
 
 .tt .tn{margin-top:1rem;}
 @media(max-width:599px){.tw .cm{width:100%;min-height:54px;}}
+
+/* blog: clear things to tap */
+.go,.pill{font:700 1rem/1 var(--body);color:var(--ink);}
+.go{display:inline-block;margin-top:.75rem;padding:.5rem 0 .3rem;border-bottom:2px solid var(--ember);}
+.pill,.hub-news ul:not(.few) li:first-child .go{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:40px;background:var(--ember);white-space:nowrap;}
+.pill{flex:none;min-width:5.6rem;min-height:44px;padding:0 1.2rem;}
+.hub-news ul:not(.few) li:first-child .go{min-height:52px;padding:0 1.6rem;margin-top:1.3rem;}
+.hub-news a:hover .pill,.hub-start a:hover .pill,.hub-news ul:not(.few) li:first-child a:hover .go{background:var(--ember-hi);}
+.hub-start li a{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:60px;}
+.hub-start h3{font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.2;letter-spacing:-.02em;}
+.hub-topics{gap:.55rem;}
+.hub-topics button{background:var(--sand);border-radius:40px;padding:0 1.05rem;font-size:1rem;}
+.hub-topics [aria-pressed=true]{background:var(--ink);color:#fff;text-decoration:none;}
+.words summary::after{color:var(--burnt);}
+@media(max-width:599px){.hub-news ul:not(.few) li:first-child .go,.hub-found .btn{width:100%;min-height:54px;}.hub-found .btn{margin-top:.8rem;}}
