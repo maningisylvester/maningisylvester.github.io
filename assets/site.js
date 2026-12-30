@@ -363,7 +363,7 @@
 (function(){
   var GA_ID='G-M06HX6D1C0';
   if(!/^G-[A-Z0-9]+$/.test(GA_ID)||!/(^|\.)maningisylvester\.com$/.test(location.hostname))return;
-  /* Analytics only loads after the visitor chooses Accept. */
+  /* Analytics only loads after the visitor chooses OK. */
   var KEY='cookies',on=false,bar;
   function read(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
   function save(v){try{localStorage.setItem(KEY,v);}catch(e){}}
@@ -382,7 +382,7 @@
   function close(v){save(v);if(v==='yes')start();else stop();bar.remove();bar=null;document.body.classList.remove('has-cookies');}
   function ask(focus){
     if(bar)return; bar=document.createElement('div'); bar.className='cookies'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Cookies');
-    bar.innerHTML='<p>Can we use Google Analytics cookies to see which pages people visit? <a href="/privacy/">Read more</a></p><div><button type="button" class="btn">Decline</button><button type="button" class="btn">Accept</button></div>';
+    bar.innerHTML='<p>This website uses cookies. <a href="/privacy/">Info</a></p><div><button type="button" class="btn">No thanks</button><button type="button" class="btn btn-ember">OK</button></div>';
     var b=bar.querySelectorAll('button'); b[0].addEventListener('click',function(){close('no');}); b[1].addEventListener('click',function(){close('yes');});
     document.body.appendChild(bar); document.body.classList.add('has-cookies'); if(focus)b[0].focus();
   }
