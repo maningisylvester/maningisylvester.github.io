@@ -467,3 +467,10 @@
     });
   });
 })();
+
+/* Home growth chart: the orange part grows once, when it comes into view. */
+(function(){
+  var g=document.getElementById('grow'); if(!g||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  g.classList.add('wait');
+  var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.remove('wait');o.disconnect();}},{threshold:.4}); o.observe(g);
+})();
