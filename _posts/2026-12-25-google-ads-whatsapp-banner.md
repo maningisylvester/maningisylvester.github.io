@@ -4,7 +4,7 @@ title: Google Ads can now put a WhatsApp button on your website
 description: It is called featured actions. A few advertisers have it, and it turns itself on.
 topic: Google Ads
 kind: news
-order: 4
+order: 5
 image: featured-actions
 alt: Google Ads help page about featured actions
 ---

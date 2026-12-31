@@ -5,7 +5,7 @@ description: The rule changed on 2 December 2026. This is what needs a label and
 topic: Social media
 also: AI
 kind: news
-order: 3
+order: 4
 image: instagram-ai-label
 alt: The Add AI label switch on Instagram
 ---

@@ -14,6 +14,8 @@
   means: The cost of showing an ad 1,000 times.
 - word: CTR
   means: Click-through rate. Out of 100 times your ad or page was shown, how many got a click.
+- word: Forwarding
+  means: A setting that sends every new email from one address on to another.
 - word: Frequency
   means: How many times, on average, one person saw your ad.
 - word: Google Business Profile
@@ -38,5 +40,7 @@
   means: A free Google tool that shows what people searched before they found your website.
 - word: SEO
   means: Work that helps your website show up in search without paying for ads.
+- word: Service area
+  means: The places you travel to for customers. You can show it on Google instead of your address.
 - word: UTM
   means: Extra words added to the end of a link so you can see where a visitor came from.

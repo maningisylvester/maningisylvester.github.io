@@ -4,7 +4,7 @@ title: You can now advertise on ChatGPT
 description: How the ads look, who sees them, and what to know before you spend.
 topic: AI
 kind: news
-order: 1
+order: 2
 lead: true
 image: chatgpt-ad
 alt: A ChatGPT answer with a small ad under it

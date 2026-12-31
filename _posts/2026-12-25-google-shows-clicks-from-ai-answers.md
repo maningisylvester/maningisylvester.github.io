@@ -5,7 +5,7 @@ description: The new numbers are in Search Console, and they are free. Here is w
 topic: SEO
 also: AI
 kind: news
-order: 2
+order: 3
 image: search-console-ai
 alt: The Generative AI report in Google Search Console
 ---
