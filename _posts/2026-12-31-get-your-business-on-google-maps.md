@@ -25,6 +25,8 @@ First search for your name and city on Google Maps. Your business may already be
 3. Enter your details and follow the steps.
 4. Choose a way to verify from the options you see.
 
+<figure><img src="/assets/blog/add-your-business.webp" width="820" height="292" alt="Google's four steps for adding your business" loading="lazy"/><figcaption>Google's own steps, from its <a href="https://support.google.com/business/answer/2911778?hl=en">help page</a>, checked on 31 December 2026.</figcaption></figure>
+
 If you work at customers' homes and nobody visits you, hide your address and set the area you serve.
 
 ## Prove it is yours

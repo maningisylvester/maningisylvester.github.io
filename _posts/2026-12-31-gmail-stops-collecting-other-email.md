@@ -23,6 +23,8 @@ Google gives the month, not an exact day, and [its help page](https://support.go
 
 If your business address is listed there, you need to act. Gmailify, which adds Gmail's spam filter and tabs to accounts such as Yahoo, ends too.
 
+<figure><img src="/assets/blog/gmail-whats-changing.webp" width="820" height="284" alt="Google's help page saying Gmailify and Check mail from other accounts end in January 2027" loading="lazy"/><figcaption>From <a href="https://support.google.com/mail/answer/17101213?hl=en">Google's help page</a>, checked on 31 December 2026.</figcaption></figure>
+
 ## What to do
 
 The simplest fix is forwarding. Your other email company sends each new message on to Gmail.
